@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Debug Test</title>
+    <style>
+        body {
+            background: #1a1a2e;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #333;
+            border-radius: 8px;
+        }
+        .logo-test {
+            background: #333;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        img {
+            max-width: 200px;
+            height: 60px;
+            object-fit: contain;
+            border: 1px solid #666;
+        }
+        .white-filter {
+            filter: brightness(0) invert(1);
+        }
+        .status {
+            font-size: 12px;
+            color: #ccc;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Logo Loading Debug Test</h1>
+        
+        <div class="test-section">
+            <h2>Test 1: Logo.png (original)</h2>
+            <div class="logo-test">
+                <img src="assets/logo.png" alt="Logo PNG" id="logo1">
+                <div class="status" id="status1">Loading...</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Test 2: Logo.png.png (double extension)</h2>
+            <div class="logo-test">
+                <img src="assets/logo.png.png" alt="Logo PNG PNG" id="logo2">
+                <div class="status" id="status2">Loading...</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Test 3: Logo.png with white filter (footer style)</h2>
+            <div class="logo-test">
+                <img src="assets/logo.png" alt="Logo PNG White" class="white-filter" id="logo3">
+                <div class="status" id="status3">Loading...</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Test 4: Logo.png.png with white filter (footer style)</h2>
+            <div class="logo-test">
+                <img src="assets/logo.png.png" alt="Logo PNG PNG White" class="white-filter" id="logo4">
+                <div class="status" id="status4">Loading...</div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>Test 5: Non-existent file (error test)</h2>
+            <div class="logo-test">
+                <img src="assets/non-existent.png" alt="Non-existent" id="logo5">
+                <div class="status" id="status5">Loading...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Test each logo
+        for (let i = 1; i <= 5; i++) {
+            const img = document.getElementById(`logo${i}`);
+            const status = document.getElementById(`status${i}`);
+            
+            img.addEventListener('load', function() {
+                status.textContent = `✅ Loaded successfully - ${this.naturalWidth}x${this.naturalHeight}px`;
+                status.style.color = '#4CAF50';
+            });
+            
+            img.addEventListener('error', function() {
+                status.textContent = `❌ Failed to load: ${this.src}`;
+                status.style.color = '#f44336';
+                
+                // Show what the browser displays on error
+                setTimeout(() => {
+                    const rect = this.getBoundingClientRect();
+                    status.textContent += ` (displays as ${rect.width}x${rect.height}px box)`;
+                }, 100);
+            });
+            
+            // Timeout check
+            setTimeout(() => {
+                if (status.textContent === 'Loading...') {
+                    status.textContent = '⏱️ Loading timeout - check network';
+                    status.style.color = '#ff9800';
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

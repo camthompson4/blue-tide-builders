@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scroll Test - Blue Tide Builders</title>
+    <link rel="stylesheet" href="styles/brand-colors.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .test-info {
+            background: #f0f8ff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--blue-tide);
+        }
+        .spacer {
+            height: 100vh;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #666;
+        }
+        
+        /* Logo specific styles for test page */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .logo img {
+            height: 40px;
+            max-width: 200px;
+            object-fit: contain;
+        }
+        
+        /* Debug logo loading */
+        .logo img {
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <h1>Scroll Test for Portfolio Images</h1>
+        <p>This page tests the image display issues during scrolling. Scroll down to see the portfolio section.</p>
+        <p><strong>Expected behavior:</strong> Images should remain visible and properly displayed during scrolling.</p>
+        <p><strong>Fixed issues:</strong></p>
+        <ul>
+            <li>✅ Lazy loading observer now checks for data-src attributes properly</li>
+            <li>✅ Portfolio filtering uses CSS transitions instead of display:none</li>
+            <li>✅ Reduced intersection observer conflicts</li>
+            <li>✅ Added smooth transitions for image loading states</li>
+        </ul>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="assets/logo.png.png" alt="Blue Tide Builders Logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="contact.html" class="btn-primary">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="spacer">Scroll down to see portfolio...</div>
+    
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="container">
+            <h2>Our Projects</h2>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="custom-homes">Custom Homes</button>
+                <button class="filter-btn" data-filter="renovation">Renovations</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="custom-homes">
+                    <img src="projects/project1.png" alt="Luxury Beach Home">
+                    <div class="portfolio-overlay">
+                        <h3>Luxury Beach Home</h3>
+                        <p>Custom Home Build</p>
+                        <button class="view-project">View Project</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="renovation">
+                    <img src="projects/project2.jpg" alt="Modern Renovation">
+                    <div class="portfolio-overlay">
+                        <h3>Modern Renovation</h3>
+                        <p>Complete Home Renovation</p>
+                        <button class="view-project">View Project</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="design">
+                    <img src="projects/project3.jpg" alt="Design Build Project">
+                    <div class="portfolio-overlay">
+                        <h3>Design Build Excellence</h3>
+                        <p>Custom Design & Build</p>
+                        <button class="view-project">View Project</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="custom-homes">
+                    <img src="projects/project4.jpg" alt="Elegant Living Room">
+                    <div class="portfolio-overlay">
+                        <h3>Elegant Living Room</h3>
+                        <p>Luxury Interior Finish</p>
+                        <button class="view-project">View Project</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="renovation">
+                    <img src="projects/project5.jpg" alt="Open Concept Kitchen">
+                    <div class="portfolio-overlay">
+                        <h3>Open Concept Kitchen</h3>
+                        <p>Modern Kitchen Renovation</p>
+                        <button class="view-project">View Project</button>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="design">
+                    <img src="projects/project6.jpg" alt="Home Theater">
+                    <div class="portfolio-overlay">
+                        <h3>Home Theater</h3>
+                        <p>Custom Entertainment Space</p>
+                        <button class="view-project">View Project</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="spacer">Test scrolling back up...</div>
+    
+    <div class="test-info">
+        <h2>Testing Instructions</h2>
+        <ol>
+            <li>Scroll down to the portfolio section</li>
+            <li>Observe if images display properly during scrolling</li>
+            <li>Try the filter buttons to test portfolio filtering</li>
+            <li>Scroll up and down multiple times to test consistency</li>
+        </ol>
+        <p><strong>Open browser developer tools console to see any errors.</strong></p>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        // Additional test logging
+        console.log('🔍 Scroll test page loaded');
+        
+        // Debug logo loading
+        const logoImg = document.querySelector('.logo img');
+        if (logoImg) {
+            logoImg.addEventListener('load', () => {
+                console.log('✅ Logo loaded successfully:', logoImg.src);
+                logoImg.style.border = '1px solid green';
+            });
+            
+            logoImg.addEventListener('error', () => {
+                console.log('❌ Logo failed to load:', logoImg.src);
+                logoImg.style.border = '1px solid red';
+                logoImg.alt = 'Blue Tide Builders (Logo Failed)';
+            });
+            
+            // Force check if image is already loaded
+            if (logoImg.complete) {
+                if (logoImg.naturalWidth > 0) {
+                    console.log('✅ Logo was already loaded');
+                } else {
+                    console.log('❌ Logo failed to load (complete but no natural width)');
+                }
+            }
+        }
+        
+        // Log image loading events
+        document.querySelectorAll('.portfolio-item img').forEach((img, index) => {
+            img.addEventListener('load', () => {
+                console.log(`✅ Image ${index + 1} loaded: ${img.src}`);
+            });
+            
+            img.addEventListener('error', () => {
+                console.log(`❌ Image ${index + 1} failed: ${img.src}`);
+            });
+        });
+        
+        // Log scroll events (throttled)
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                console.log(`📜 Scroll position: ${window.scrollY}px`);
+            }, 100);
+        });
+    </script>
+</body>
+</html>

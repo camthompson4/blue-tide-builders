@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo-test {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #ccc;
+            text-align: center;
+        }
+        .logo-test img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Logo Loading Test</h1>
+        <p>Testing different logo file paths and formats...</p>
+        
+        <div class="logo-test">
+            <h3>Test 1: assets/logo.png</h3>
+            <img id="logo1" src="assets/logo.png" alt="Logo Test 1">
+            <div id="status1" class="status info">Loading...</div>
+        </div>
+        
+        <div class="logo-test">
+            <h3>Test 2: assets/logo.png.png</h3>
+            <img id="logo2" src="assets/logo.png.png" alt="Logo Test 2">
+            <div id="status2" class="status info">Loading...</div>
+        </div>
+        
+        <div class="logo-test">
+            <h3>Test 3: Fallback Text</h3>
+            <div style="display: inline-block; padding: 10px 20px; background: #007bff; color: white; font-weight: bold; border-radius: 4px;">
+                Blue Tide Builders
+            </div>
+            <div class="status success">This is a text fallback that always works</div>
+        </div>
+    </div>
+
+    <script>
+        // Test logo 1
+        const logo1 = document.getElementById('logo1');
+        const status1 = document.getElementById('status1');
+        
+        logo1.addEventListener('load', () => {
+            status1.textContent = `✅ Loaded successfully! Size: ${logo1.naturalWidth}x${logo1.naturalHeight}px`;
+            status1.className = 'status success';
+        });
+        
+        logo1.addEventListener('error', () => {
+            status1.textContent = '❌ Failed to load: assets/logo.png';
+            status1.className = 'status error';
+        });
+        
+        // Test logo 2
+        const logo2 = document.getElementById('logo2');
+        const status2 = document.getElementById('status2');
+        
+        logo2.addEventListener('load', () => {
+            status2.textContent = `✅ Loaded successfully! Size: ${logo2.naturalWidth}x${logo2.naturalHeight}px`;
+            status2.className = 'status success';
+        });
+        
+        logo2.addEventListener('error', () => {
+            status2.textContent = '❌ Failed to load: assets/logo.png.png';
+            status2.className = 'status error';
+        });
+        
+        // Check if images are already loaded
+        setTimeout(() => {
+            if (logo1.complete && logo1.naturalWidth > 0) {
+                logo1.dispatchEvent(new Event('load'));
+            } else if (logo1.complete) {
+                logo1.dispatchEvent(new Event('error'));
+            }
+            
+            if (logo2.complete && logo2.naturalWidth > 0) {
+                logo2.dispatchEvent(new Event('load'));
+            } else if (logo2.complete) {
+                logo2.dispatchEvent(new Event('error'));
+            }
+        }, 100);
+        
+        console.log('Logo test page loaded');
+        console.log('Testing logo files...');
+    </script>
+</body>
+</html>

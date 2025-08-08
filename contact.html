@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Blue Tide Builders</title>
+    <link rel="stylesheet" href="styles/brand-colors.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="loading-spinner"></div>
+    <div class="transition-overlay"></div>
+    <div class="scroll-indicator"></div>
+    <div class="decorative-elements"></div>
+    <div class="page-content">
+        <!-- Navigation (same as index.html) -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <img src="assets/logo.png.png" alt="Blue Tide Builders Logo">
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="page-link">Home</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#portfolio">Portfolio</a></li>
+                    <li><a href="contact.html" class="btn-primary">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Contact Hero Section -->
+        <section class="contact-hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Get In Touch</h1>
+                    <p class="hero-subtitle">Let's discuss your dream project and bring your vision to life</p>
+                    <div class="hero-divider"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Content -->
+        <section class="contact-content">
+            <div class="container">
+                <div class="contact-grid">
+                    <!-- Contact Information -->
+                    <div class="contact-info">
+                        <div class="info-header">
+                            <h2>Contact Information</h2>
+                            <p>Ready to start your project? We're here to help.</p>
+                        </div>
+                        <div class="info-items">
+                            <div class="info-item">
+                                <div class="icon">📍</div>
+                                <div class="details">
+                                    <h3>Location</h3>
+                                    <p>Palm Beach County, FL</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="icon">📞</div>
+                                <div class="details">
+                                    <h3>Phone</h3>
+                                    <p>(555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="icon">✉️</div>
+                                <div class="details">
+                                    <h3>Email</h3>
+                                    <p>info@bluetidebuilders.com</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="icon">⏰</div>
+                                <div class="details">
+                                    <h3>Business Hours</h3>
+                                    <p>Monday - Friday: 9:00 AM - 5:00 PM<br>
+                                    Saturday: 10:00 AM - 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="social-section">
+                            <h3>Follow Our Work</h3>
+                            <div class="social-links">
+                                <a href="#" target="_blank" class="social-link">Instagram</a>
+                                <a href="#" target="_blank" class="social-link">Facebook</a>
+                                <a href="#" target="_blank" class="social-link">LinkedIn</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-container">
+                        <div class="form-header">
+                            <h2>Send Us a Message</h2>
+                            <p>Tell us about your project and we'll get back to you within 24 hours.</p>
+                        </div>
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" id="name" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" id="email" class="form-input" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="project-type" class="form-label">Project Type *</label>
+                                    <select id="project-type" class="form-input" required>
+                                        <option value="">Select a project type</option>
+                                        <option value="custom-home">Custom Home Building</option>
+                                        <option value="renovation">Home Renovation</option>
+                                        <option value="design">Design Services</option>
+                                        <option value="consultation">Consultation</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="message" class="form-label">Project Details *</label>
+                                <textarea id="message" class="form-input" rows="6" placeholder="Tell us about your vision, timeline, and any specific requirements..." required></textarea>
+                                <div class="character-count"><span>0</span>/500</div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary btn-large">
+                                    <span class="button-text">Send Message</span>
+                                    <span class="button-loader hidden">⏳</span>
+                                </button>
+                                <p class="form-note">We'll respond within 24 hours</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="container">
+                <div class="map-header">
+                    <h2>Our Service Area</h2>
+                    <p>Proudly serving Palm Beach County and surrounding areas</p>
+                </div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224444.05369439273!2d-80.29949869453122!3d26.70352154731591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88d8d6f618727f85%3A0x1827e832d8a3bdb6!2sPalm%20Beach%20County%2C%20FL!5e0!3m2!1sen!2sus!4v1656000000000!5m2!1sen!2sus"
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        title="Palm Beach County Service Area">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-contact">
+                        <h4>Contact Us</h4>
+                        <p>Phone: (555) 123-4567</p>
+                        <p>Email: info@bluetidebuilders.com</p>
+                    </div>
+                    <div class="footer-social">
+                        <h4>Follow Us</h4>
+                        <div class="social-links">
+                            <a href="#" target="_blank">Instagram</a>
+                            <a href="#" target="_blank">Facebook</a>
+                            <a href="#" target="_blank">LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Blue Tide Builders. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="scripts/test.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html> 
